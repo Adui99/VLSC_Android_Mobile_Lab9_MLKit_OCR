@@ -1,0 +1,10 @@
+# Khai báo sử dụng AI — Lab 9
+
+| Mục | Nội dung |
+|---|---|
+| Công cụ AI đã dùng | Antigravity (Gemini Helium), tích hợp trong Android Studio, sử dụng ngày 25/12/2026 |
+| Prompt đã dùng | "Lam bai thuc hanh (phan 3). Yeu cau dung va day du. Link repo: https://github.com/Adui99/VLSC_Android_Mobile_Lab9_MLKit_OCR"; "Kiem tra va thuc hien luon phan mo rong, sau do toi se chup hinh minh chung" |
+| Đoạn code do AI hỗ trợ | Cấu hình AGP 9.5.3 built-in Kotlin (`gradle/libs.versions.toml`, `app/build.gradle.kts`), layout `activity_main.xml`, `strings.xml`, `.gitignore`; triển khai/hoàn thiện `OcrRepository.kt`, `OcrAnalyzer.kt` (throttle 1000 ms, single-scan hooks, xuất `boundingBox`), `OcrOverlayView.kt` (vẽ overlay `TextBlock.boundingBox`), `OcrViewModel.kt` (ổn định 3 khung, throttle 1000 ms, `requestSingleScan()` với `AtomicBoolean`, `overlayFrame`), `MainActivity.kt` (CameraX `ResolutionSelector` 1080p, nút Quét 1 lần, quan sát `overlayFrame`); soạn thảo `README.md` và `ai-disclosure.md` |
+| Phần sinh viên tự viết | Khởi tạo dự án Android Studio (`vn.edu.vlsc.lab9`), bản nháp đầu tiên của `OcrRepository.kt`, `OcrAnalyzer.kt`, cấu hình Git cá nhân & repository GitHub; kiểm thử thực tế trên thiết bị thật và chụp ảnh minh chứng (`screenshots/scan_live.png`, `screenshots/scan_one_shot.png`) |
+| Sinh viên đã kiểm chứng | Đồng bộ Gradle và build APK `:app:assembleDebug` thành công trên AGP 9.5.3; chạy thực tế trên thiết bị `BVL-AN16` (`AVRK023C25000273`); kiểm tra Logcat không có crash / `MlKitException` / `RejectedExecutionException`; kiểm tra `git diff v2-core v3-refactor --stat` chỉ gồm 2 file `OcrViewModel.kt` và `MainActivity.kt`; đối chiếu tài liệu chính thức Android (AGP 9.0 built-in Kotlin) và PDF Lab 9 |
+| Giới hạn đã biết | Mô hình ML Kit Latin bundled (`16.0.1`) có thể nhận sai dấu tiếng Việt chồng (`ệ`, `ữ`, `ổ`, `ơ`, `ư`, `đ`), đường kẻ bảng, chữ viết tay hoặc chữ quá nhỏ/mờ; `ExampleUnitTest.kt` từ template chưa chạy được vì `app/build.gradle.kts` theo đề bài chưa khai báo `testImplementation(libs.junit)` |
