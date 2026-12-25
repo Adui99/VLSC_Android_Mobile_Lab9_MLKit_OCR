@@ -41,6 +41,9 @@ class OcrViewModel : ViewModel() {
     private val _errorEvents = MutableSharedFlow<Int>(extraBufferCapacity = 1)
     val errorEvents: SharedFlow<Int> = _errorEvents.asSharedFlow()
 
+    private val _overlayFrame = MutableStateFlow<OcrOverlayFrame?>(null)
+    val overlayFrame: StateFlow<OcrOverlayFrame?> = _overlayFrame.asStateFlow()
+
     private var candidateText: String? = null
     private var candidateStreak = 0
     private var lastAcceptedAtMs = 0L
@@ -63,7 +66,8 @@ class OcrViewModel : ViewModel() {
             } else {
                 false
             }
-        }
+        },
+        onOverlay = ::onOverlayUpdated
     )
 
     fun togglePause() {
@@ -110,6 +114,11 @@ class OcrViewModel : ViewModel() {
         if (candidateStreak >= STABLE_FRAMES_REQUIRED && text != _recognizedText.value) {
             _recognizedText.value = text
         }
+    }
+
+    private fun onOverlayUpdated(frame: OcrOverlayFrame) {
+        if (_isPaused.value && !singleScanInFlight.get()) return
+        _overlayFrame.value = frame
     }
 
     private fun resetCandidate() {

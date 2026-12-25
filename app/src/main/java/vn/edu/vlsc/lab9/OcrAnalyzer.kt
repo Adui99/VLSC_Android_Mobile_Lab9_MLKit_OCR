@@ -28,7 +28,8 @@ class OcrAnalyzer(
     private val minIntervalMs: Long = 0L,
     private val nowMs: () -> Long = { SystemClock.elapsedRealtime() },
     private val isSingleScanPending: () -> Boolean = { false },
-    private val consumeSingleScan: () -> Boolean = { false }
+    private val consumeSingleScan: () -> Boolean = { false },
+    private val onOverlay: (OcrOverlayFrame) -> Unit = {}
 ) : ImageAnalysis.Analyzer {
 
     @Volatile
@@ -62,13 +63,26 @@ class OcrAnalyzer(
             return
         }
 
-        val inputImage = InputImage.fromMediaImage(
-            mediaImage,
-            imageProxy.imageInfo.rotationDegrees
-        )
+        val rotationDegrees = imageProxy.imageInfo.rotationDegrees
+        val rotatedWidth = if (rotationDegrees == 90 || rotationDegrees == 270) {
+            imageProxy.height
+        } else {
+            imageProxy.width
+        }
+        val rotatedHeight = if (rotationDegrees == 90 || rotationDegrees == 270) {
+            imageProxy.width
+        } else {
+            imageProxy.height
+        }
+
+        val inputImage = InputImage.fromMediaImage(mediaImage, rotationDegrees)
 
         repository.process(inputImage)
-            .addOnSuccessListener { visionText -> onText(visionText.text) }
+            .addOnSuccessListener { visionText ->
+                val boxes = visionText.textBlocks.mapNotNull { it.boundingBox }
+                onOverlay(OcrOverlayFrame(boxes, rotatedWidth, rotatedHeight))
+                onText(visionText.text)
+            }
             .addOnFailureListener { error -> onError(error) }
             .addOnCompleteListener {
                 lastCompletedAtMs = nowMs()

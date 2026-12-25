@@ -95,6 +95,11 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 launch {
+                    viewModel.overlayFrame.collect { frame ->
+                        binding.overlayView.setOverlayFrame(frame)
+                    }
+                }
+                launch {
                     viewModel.errorEvents.collect { messageRes ->
                         Toast.makeText(this@MainActivity, messageRes, Toast.LENGTH_SHORT).show()
                     }
