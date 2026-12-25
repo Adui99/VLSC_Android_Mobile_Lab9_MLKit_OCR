@@ -1,6 +1,5 @@
 [versions]
 agp = "9.5.3"
-kotlin = "2.0.21"
 coreKtx = "1.15.0"
 appcompat = "1.7.0"
 material = "1.12.0"
@@ -26,4 +25,3 @@ mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
