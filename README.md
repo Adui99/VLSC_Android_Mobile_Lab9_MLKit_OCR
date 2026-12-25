@@ -1,5 +1,8 @@
 # Lab 9 — VLSC Smart OCR Scanner
 
+- **Họ và tên:** Hoàng Khương Duy
+- **MSSV:** 2500114656
+
 Ứng dụng Android nhận diện văn bản trực tiếp từ camera (**On-device AI**) sử dụng **CameraX** và **Google ML Kit Text Recognition v2 (bundled 16.0.1)**. Toàn bộ quá trình suy luận chạy cục bộ trên thiết bị, không cần Internet và không gửi ảnh ra ngoài.
 
 ## Mục đích
@@ -72,7 +75,7 @@ app/build.gradle.kts
 
 | Quét trực tiếp | Quét 1 lần |
 | :---: | :---: |
-| ![Quét trực tiếp](screenshots/scan_live.png) | ![Quét 1 lần](screenshots/scan_one_shot.png) |
+| <img src="screenshots/scan_live.png" alt="Quét trực tiếp" width="260" /> | <img src="screenshots/scan_one_shot.png" alt="Quét 1 lần" width="260" /> |
 
 ## Giới hạn đã biết
 
